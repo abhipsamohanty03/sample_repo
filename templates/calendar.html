@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Therapy Calendar</h2>
+<section class="card">
+  <div id='calendar'></div>
+</section>
+
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js'></script>
+<link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css' rel='stylesheet' />
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var calendarEl = document.getElementById('calendar');
+  var calendar = new FullCalendar.Calendar(calendarEl, {
+    initialView: 'dayGridMonth',
+    selectable: true,
+    editable: true,
+    headerToolbar: { left: 'prev,next today', center: 'title', right: 'dayGridMonth,timeGridWeek,timeGridDay' },
+    events: '/api/sessions',
+    eventDrop: function(info){
+      // update server with new start
+      fetch('/api/sessions/' + info.event.id, {
+        method: 'PUT',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({scheduled_at: info.event.start.toISOString()})
+      }).then(()=>{
+        info.revert = false;
+      }).catch(()=>info.revert());
+    },
+    eventClick: function(info){
+      // allow quick status/progress change when clicked
+      var newStatus = prompt('Update status (scheduled, in_progress, completed):', info.event.extendedProps.status || 'scheduled');
+      if(newStatus){
+        var newProgress = prompt('Progress (0-100):', info.event.extendedProps.progress || 0);
+        fetch('/api/sessions/' + info.event.id, {
+          method: 'PUT',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({status:newStatus, progress: parseInt(newProgress||0)})
+        }).then(r=>r.json()).then(()=>{ location.reload(); }).catch(()=>alert('Update failed'));
+      }
+    },
+    select: function(info){
+      // create new session via prompt. If logged-in patient, assign automatically.
+      var therapist = prompt('Therapist ID (leave blank to auto-assign):');
+      var patient = prompt('Patient ID (leave blank for yourself):');
+      var notes = prompt('Notes for session:');
+      fetch('/api/sessions', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({scheduled_at: info.startStr, therapist_id: therapist||null, patient_id: patient||null, notes: notes||''})
+      }).then(r=>r.json()).then(()=>{ location.reload(); }).catch(()=>alert('Create failed'));
+    }
+  });
+  calendar.render();
+});
+</script>
+
+{% endblock %}

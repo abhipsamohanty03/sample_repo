@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Request Therapy</h2>
+<section class="card form">
+  <form method="post">
+    <label>Choose Therapist
+      <select name="therapist_id">
+        <option value="">Auto-assign</option>
+        {% for t in therapists %}
+          <option value="{{ t.id }}">{{ t.name }} ({{ t.username }})</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Choose date & time
+      <input name="scheduled_at" type="datetime-local">
+    </label>
+
+    <label>Notes<textarea name="notes"></textarea></label>
+    <div class="row">
+      <button class="btn primary">Request</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

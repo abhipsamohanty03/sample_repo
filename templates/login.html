@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card center">
+  <h2>Sign in</h2>
+  <form method="post">
+    <label>Username<input name="username" required></label>
+    <label>Password<input name="password" type="password" required></label>
+    <label>Role
+      <select name="role">
+        <option value="patient">Patient</option>
+        <option value="therapist">Therapist</option>
+        <option value="admin">Admin</option>
+      </select>
+    </label>
+    <div class="row">
+      <button class="btn primary">Sign in</button>
+    </div>
+  </form>
+  <p class="muted">Demo users: admin/admin (admin), therapist1/therapist (therapist), patient1/patient (patient)</p>
+</section>
+{% endblock %}

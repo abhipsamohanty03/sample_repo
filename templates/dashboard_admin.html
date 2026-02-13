@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="grid">
+  <section class="card">
+    <h3>Users</h3>
+    <table class="table">
+      <tr><th>ID</th><th>Name</th><th>Username</th><th>Role</th></tr>
+      {% for u in users %}
+        <tr><td>{{ u.id }}</td><td>{{ u.name }}</td><td>{{ u.username }}</td><td>{{ u.role }}</td></tr>
+      {% endfor %}
+    </table>
+  </section>
+
+  <section class="card">
+    <h3>All Sessions</h3>
+    <table class="table">
+      <tr><th>Date</th><th>Patient</th><th>Therapist</th><th>Status</th></tr>
+      {% for s in sessions %}
+        <tr>
+          <td>{{ s.scheduled_at }}</td>
+          <td>{{ s.patient_name or '' }}</td>
+          <td>{{ s.therapist_name or '' }}</td>
+          <td>{{ s.status }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4">No sessions</td></tr>
+      {% endfor %}
+    </table>
+  </section>
+</div>
+{% endblock %}

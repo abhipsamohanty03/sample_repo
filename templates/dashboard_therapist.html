@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Therapist Dashboard</h2>
+<div class="grid">
+  <section class="card">
+    <h3>Notifications</h3>
+    <ul class="notifs">
+      {% for n in notifs %}
+        <li{% if n.read==0 %} class="unread"{% endif %}>{{ n.message }} <a href="/notifications/markread/{{ n.id }}">mark read</a></li>
+      {% else %}
+        <li>No notifications</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="card">
+    <h3>Assigned Sessions</h3>
+    <table class="table">
+      <tr><th>Date</th><th>Patient</th><th>Status</th><th>Progress</th><th>Action</th></tr>
+      {% for s in sessions %}
+        <tr>
+          <td>{{ s.scheduled_at }}</td>
+          <td>{{ s.patient_name or 'Unknown' }}</td>
+          <td>{{ s.status }}</td>
+          <td>
+            <div class="progress" style="background:#eee;border-radius:8px;height:12px;width:120px;overflow:hidden">
+              <div style="width:{{ s.progress or 0 }}%;background:var(--accent);height:100%"></div>
+            </div>
+          </td>
+          <td>
+            <form method="post" action="/session/{{ s.id }}/update">
+              <select name="status">
+                <option value="scheduled" {% if s.status=='scheduled' %}selected{% endif %}>Scheduled</option>
+                <option value="in_progress" {% if s.status=='in_progress' %}selected{% endif %}>In Progress</option>
+                <option value="completed" {% if s.status=='completed' %}selected{% endif %}>Completed</option>
+              </select>
+              <input name="progress" type="number" min="0" max="100" value="{{ s.progress or 0 }}" style="width:80px" />
+              <button class="btn">Update</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">No sessions assigned</td></tr>
+      {% endfor %}
+    </table>
+  </section>
+</div>
+{% endblock %}

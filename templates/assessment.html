@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Prakriti (Dosha) Assessment</h2>
+{% if not submitted %}
+<form method="post" class="card form">
+  <!-- Render the 10 questions with full option texts -->
+  <div class="muted small">Select ONE option per question.</div>
+
+  <label class="q">1. Natural Body Build
+    <select name="1" required>
+      <option value="">Select one</option>
+      <option value="a">Thin and lightweight</option>
+      <option value="b">Medium and well-proportioned</option>
+      <option value="c">Broad, sturdy, easily gains weight</option>
+      <option value="d">Fluctuating between thin and medium</option>
+    </select>
+  </label>
+
+  <label class="q">2. Skin Characteristics
+    <select name="2" required>
+      <option value="">Select one</option>
+      <option value="a">Dry, rough, or cool</option>
+      <option value="b">Warm, sensitive, or redness-prone</option>
+      <option value="c">Oily, smooth, or thick</option>
+      <option value="d">Normal but tans easily</option>
+    </select>
+  </label>
+
+  <label class="q">3. Hunger & Appetite
+    <select name="3" required>
+      <option value="">Select one</option>
+      <option value="a">Irregular; varies daily</option>
+      <option value="b">Very strong; irritability if meals delayed</option>
+      <option value="c">Slow hunger; comfortable skipping meals</option>
+      <option value="d">Steady and moderate</option>
+    </select>
+  </label>
+
+  <label class="q">4. Energy Levels
+    <select name="4" required>
+      <option value="">Select one</option>
+      <option value="a">High sometimes, drops suddenly</option>
+      <option value="b">Consistent but drains in heat</option>
+      <option value="c">Slow, steady, long-lasting</option>
+      <option value="d">Moderate and balanced</option>
+    </select>
+  </label>
+
+  <label class="q">5. Sleep Pattern
+    <select name="5" required>
+      <option value="">Select one</option>
+      <option value="a">Light and easily disturbed</option>
+      <option value="b">Moderate with active dreams</option>
+      <option value="c">Deep and heavy; hard to wake up</option>
+      <option value="d">Varies with daily routine</option>
+    </select>
+  </label>
+
+  <label class="q">6. Climate Sensitivity
+    <select name="6" required>
+      <option value="">Select one</option>
+      <option value="a">Sensitive to cold or wind</option>
+      <option value="b">Sensitive to heat or sunlight</option>
+      <option value="c">Sensitive to damp or humid weather</option>
+      <option value="d">Mild sensitivity to both heat and cold</option>
+    </select>
+  </label>
+
+  <label class="q">7. Emotional Nature
+    <select name="7" required>
+      <option value="">Select one</option>
+      <option value="a">Worries easily; nervous</option>
+      <option value="b">Gets irritated or impatient quickly</option>
+      <option value="c">Calm, patient; sometimes sluggish</option>
+      <option value="d">Mostly calm; occasional irritation</option>
+    </select>
+  </label>
+
+  <label class="q">8. Hair Type
+    <select name="8" required>
+      <option value="">Select one</option>
+      <option value="a">Dry, frizzy, or thin</option>
+      <option value="b">Fine, straight, may grey early</option>
+      <option value="c">Thick, oily, or dense</option>
+      <option value="d">Moderately wavy or mixed</option>
+    </select>
+  </label>
+
+  <label class="q">9. Bowel Movement Pattern
+    <select name="9" required>
+      <option value="">Select one</option>
+      <option value="a">Dry, hard stools; irregular</option>
+      <option value="b">Loose or frequent stools</option>
+      <option value="c">Slow but well-formed stools</option>
+      <option value="d">Alternates between normal and constipated</option>
+    </select>
+  </label>
+
+  <label class="q">10. Work Style / Activity Pace
+    <select name="10" required>
+      <option value="">Select one</option>
+      <option value="a">Fast, restless, multitasking</option>
+      <option value="b">Focused, determined, task-oriented</option>
+      <option value="c">Slow, steady, relaxed</option>
+      <option value="d">Neither too fast nor too slow</option>
+    </select>
+  </label>
+
+  <div class="row">
+    <button class="btn primary">Submit Assessment</button>
+  </div>
+</form>
+{% else %}
+<section class="card">
+  <h3>Results</h3>
+  <canvas id="doshaChart" width="400" height="200"></canvas>
+  <script>
+    const data = {labels: ['Vata','Pitta','Kapha'], datasets:[{label:'Dosha Scores',backgroundColor:['#9ad3bc','#ffd6a5','#c7ceea'],data:[{{ scores['Vata'] }},{{ scores['Pitta'] }},{{ scores['Kapha'] }}]}]};
+    new Chart(document.getElementById('doshaChart').getContext('2d'), {type:'bar',data:data,options:{scales:{y:{beginAtZero:true}}}});
+  </script>
+  <p class="muted">The backend scoring uses the AyurSutra mapping (a→Vata, b→Pitta, c→Kapha, d→split). This result helps your practitioner tailor Panchakarma scheduling and precautions.</p>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AyurSutra</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container">
+        <h1 class="brand">AyurSutra</h1>
+        {% if user %}
+        <nav>
+          <span>Hi, {{ user.name }}</span>
+          <a href="/dashboard">Dashboard</a>
+          <a href="/calendar">Calendar</a>
+          {% if user.role == 'patient' %}<a href="/assessment">Prakriti</a><a href="/schedule">Schedule</a>{% endif %}
+          <a href="/logout">Logout</a>
+        </nav>
+        {% endif %}
+      </div>
+    </header>
+    <main class="container">
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <ul class="flashes">
+          {% for m in messages %}
+            <li>{{ m }}</li>
+          {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+      <div class="container">© AyurSutra • Panchakarma Management</div>
+    </footer>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
